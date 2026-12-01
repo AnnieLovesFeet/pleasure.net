@@ -8,6 +8,11 @@
     src: url('./assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
 }
 
+@font-face {
+    font-family: "Google Sans";
+    src: url('./assets/fonts/GoogleSans-Regular.ttf') format('truetype');
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -306,6 +311,126 @@ section {
     color: rgba(255, 255, 255, 0.75);
 }
 
+.page {
+    display: flex;
+    flex-direction: row;
+
+    align-items: top;
+    justify-content: left;
+
+    gap: 16px;
+
+    width: 100%;
+    min-height: auto;
+
+    margin-top: 16px;
+    padding: 8px;
+
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.page-image {
+    width: 128px;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.page-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-height: auto;
+}
+
+.PrivatePlot-logo {
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: "Google Sans", cursive;
+}
+
+.PrivatePlot-logo span {
+    color: crimson;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: left;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: auto;
+}
+
+.row .about {
+    display: flex;
+
+    gap: 8px;
+
+    width: 100%;
+    height: 2rem;
+}
+
+.row .author {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 2px;
+
+    height: 2rem;
+
+    font-weight: bold;
+
+    margin-left: auto;
+    padding: 4px 8px;
+
+    background: linear-gradient(-45deg, hotpink, crimson);
+    border-radius: 1rem;
+}
+
+.row .verified {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 2rem;
+    height: 2rem;
+
+    padding: 4px;
+
+    background: linear-gradient(-45deg, cornflowerblue, blue);
+    border-radius: 50%;
+}
+
+.page-description {
+    width: 75%;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.page-link {
+    width: 75%;
+    color: hotpink;
+}
+
+.page-link:hover {
+    text-decoration: underline;
+}
+
 .oopsie {
     display: flex;
     align-items: center;
@@ -365,7 +490,113 @@ footer {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.announcements {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    width: 100%;
+    margin-top: 32px;
+}
+
+.announcement {
+    position: relative;
+
+    width: 100%;
+
+    padding: 24px 32px;
+
+    overflow: hidden;
+
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.16), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 105, 180, 0.35);
+    border-radius: 16px;
+}
+
+.announcement::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: hotpink;
+}
+
+.announcement-title {
+    margin-bottom: 8px;
+
+    font-family: "Playfair Display", cursive;
+    font-size: 1.5rem;
+    color: hotpink;
+}
+
+.announcement-description {
+    max-width: 80%;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.form-button:hover {
+    filter: brightness(1.1);
+}
+
+@media (max-width: 900px) {
+    header .overlay,
+    nav .overlay,
+    section,
+    .ads,
+    footer {
+        padding-left: 48px;
+        padding-right: 48px;
+    }
+
+    .site-title {
+        font-size: 4.5rem;
+    }
+
+    .site-description,
+    .section-description {
+        width: 70%;
+    }
+
+    .cta-button,
+    .form-button {
+        width: 40%;
+    }
+
+    .tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tiles .tile:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .gallery-image {
+        width: calc((100% - 32px) / 3);
+    }
+
+    .page-description,
+    .page-link {
+        width: 100%;
+    }
+
+    .announcement-description {
+        max-width: 100%;
+    }
+}
+
 @media (max-width: 600px) {
+    nav .overlay {
+        padding: 0 16px;
+    }
+
     header .overlay {
         padding: 16px;
     }
@@ -383,17 +614,21 @@ footer {
         letter-spacing: -0.2rem;
     }
 
-    .site-description {
+    .site-description,
+    .section-description {
         width: 100%;
         font-size: 16px;
     }
 
-    .cta-button, .form-button {
-        width: 50%;
+    .cta-button,
+    .form-button {
+        width: 100%;
+        max-width: 320px;
         font-size: 16px;
     }
 
     section {
+        min-height: auto;
         padding: 16px;
     }
 
@@ -402,21 +637,58 @@ footer {
         letter-spacing: 0;
     }
 
-    .section-description {
-        width: 100%;
-        font-size: 16px;
-    }
-
-    .section-description {
-        width: 100%;
-    }
-
     .tiles {
+        display: flex;
         flex-direction: column;
+    }
+
+    .tile {
+        aspect-ratio: auto;
+        min-height: 180px;
     }
 
     .gallery {
         display: none;
+    }
+
+    .announcement {
+        padding: 20px 20px 20px 24px;
+    }
+
+    .announcement-title {
+        font-size: 1.25rem;
+    }
+
+    .announcement-description {
+        max-width: 100%;
+        font-size: 15px;
+    }
+
+    .page {
+        flex-direction: column;
+    }
+
+    .page-image {
+        width: 100%;
+        max-height: 240px;
+    }
+
+    .row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .row .about {
+        margin-top: 4px;
+    }
+
+    .row .author {
+        margin-left: 0;
+    }
+
+    .page-description,
+    .page-link {
+        width: 100%;
     }
 
     .oopsie {
@@ -430,9 +702,16 @@ footer {
         flex-direction: column;
     }
 
-    footer {
-        height: 192px;
+    .ad {
+        aspect-ratio: 3 / 1;
         padding: 16px;
+        text-align: center;
+    }
+
+    footer {
+        height: auto;
+        min-height: 192px;
+        padding: 32px 16px;
         text-align: center;
     }
 }
